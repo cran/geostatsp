@@ -24,6 +24,11 @@ S3method(matern, dsyMatrix)
 S3method(matern, default)
 export(fillParam)
 
+export(geostatData)
+S3method(geostatData, SpatRaster)
+S3method(geostatData, SpatVector)
+S3method(geostatData, default)
+
 
 
 export(squareRaster)
@@ -59,7 +64,7 @@ importFrom(abind, abind)
 
 
 # only needed because INLA is requireNamespace instead of require
-export(inla.models)
+export(inla.models, inlaAvailable, inlaSetThreads)
 
 importFrom(utils, installed.packages)
 

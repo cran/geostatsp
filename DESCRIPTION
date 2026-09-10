@@ -1,12 +1,12 @@
 Package: geostatsp
 Type: Package
 Title: Geostatistical Modelling with Likelihood and Bayes
-Version: 2.0.11
-Date: 2026-02-26
+Version: 2.2.0
+Date: 2026-09-08
 Depends: Matrix, terra, R (>= 3.5.0)
 Imports: abind, numDeriv, methods, stats
-Suggests: RandomFields, parallel, mapmisc, ellipse, pracma, knitr
-Enhances: INLA, diseasemapping, geoR, mvtnorm
+Suggests: parallel, mapmisc, pracma, knitr
+Enhances: ellipse, RandomFields, INLA, diseasemapping, geoR, mvtnorm
 LinkingTo: Matrix (>= 1.6-2)
 Additional_repositories: https://inla.r-inla-download.org/R/testing
 Authors@R: person("Patrick", "Brown", 
@@ -14,12 +14,16 @@ Authors@R: person("Patrick", "Brown",
                      email = "patrick.brown@utoronto.ca")
 Description: Geostatistical modelling facilities using 'SpatRaster' and 'SpatVector'
     objects are provided. Non-Gaussian models are fit using 'INLA', and Gaussian
-    geostatistical models use Maximum Likelihood Estimation.  For details see Brown (2015) <doi:10.18637/jss.v063.i12>. The 'RandomFields' package is available at <https://www.wim.uni-mannheim.de/schlather/publications/software>.
-License: GPL
+    geostatistical models use Maximum Likelihood Estimation.  For details see Brown (2015) <doi:10.18637/jss.v063.i12>. The 'RandomFields' package is available at <https://web.archive.org/web/20250719184025/https://www.wim.uni-mannheim.de/schlather/publications/software> and <https://github.com/cran/RandomFields>.
+License: GPL (>= 2)
+Encoding: UTF-8
+URL: https://diseasemapping.r-forge.r-project.org/,
+        https://r-forge.r-project.org/projects/diseasemapping/
+BugReports: https://r-forge.r-project.org/projects/diseasemapping/
 NeedsCompilation: yes
 VignetteBuilder: knitr
-Packaged: 2026-02-26 13:31:20 UTC; patrick
+Packaged: 2026-09-10 16:06:35 UTC; patrick
 Author: Patrick Brown [aut, cre, cph]
 Maintainer: Patrick Brown <patrick.brown@utoronto.ca>
 Repository: CRAN
-Date/Publication: 2026-02-26 21:50:09 UTC
+Date/Publication: 2026-09-10 16:50:06 UTC

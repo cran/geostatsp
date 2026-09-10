@@ -4,7 +4,8 @@ data('swissRain')
 swissRain = unwrap(swissRain)
 swissAltitude = unwrap(swissAltitude)
 
-Ncores = c(1,2)[1+(.Platform$OS.type=='unix')]
+options(mc.cores = if (.Platform$OS.type == "windows") 1L else 2L)
+
 
 
 
@@ -54,7 +55,7 @@ swissFit$optim$logL
 sf2$optim$logL
 
 date()
-x=profLlgm(swissFit, mc.cores=Ncores,
+x=profLlgm(swissFit, mc.cores=getOption("mc.cores"),
     range=seq(15000, 55000 , len=12)
 )
 date()
@@ -65,7 +66,7 @@ swissInf = informationLgm(swissFit)
 
 
 if(!interactive()) 
-  pdf("profLswissAngle.pdf")
+  pdf(file.path(tempdir(), "profLswissAngle.pdf"))
 
 plot(x[[1]],x[[2]], xlab=names(x)[1],
 #		yaxt='n',
@@ -109,15 +110,14 @@ if(!interactive())
 
 
 if(interactive()  | Sys.info()['user'] =='patrick') {
-  Ncores = c(1,2)[1+(.Platform$OS.type=='unix')]
   date()
-  x2d=profLlgm(swissFit, mc.cores=Ncores,
+  x2d=profLlgm(swissFit, mc.cores=getOption("mc.cores"),
       anisoAngleRadians=seq(22, 60 , len=24)*(2*pi/360),
 		anisoRatio =exp(seq(log(1.5),log(20),len=36))
   )
   date()
 if(!interactive()) 
-  pdf("profLswiss2d.pdf")
+  pdf(file.path(tempdir(), "profLswiss2d.pdf"))
 image(x2d[[1]],x2d[[2]],x2d[[3]],
 		breaks=x2d$breaks,
 		col=x2d$col,log='y',
@@ -194,7 +194,7 @@ if(requireNamespace("mapmisc", quietly=TRUE)) {
 myCol = mapmisc::colourScale(lMatrix, breaks=8, dec=0)
 
 if(!interactive()) 
-  pdf("profLswissIso.pdf")
+  pdf(file.path(tempdir(), "profLswissIso.pdf"))
 image(
 	newParamList[[1]]/1000, newParamList[[2]], lMatrix,
 	col = myCol$col, breaks=myCol$breaks,
