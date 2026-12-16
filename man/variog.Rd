@@ -27,6 +27,7 @@ These are wrappers for
 \usage{
 variog(geodata, \ldots)
 \method{variog}{SpatVector}(geodata, formula, \ldots)
+variogMcEnv(geodata, formula, \ldots)
 \method{variogMcEnv}{default}(geodata, \ldots)
 \method{variogMcEnv}{SpatVector}(geodata, formula, \ldots)
 }

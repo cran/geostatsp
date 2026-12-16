@@ -1,6 +1,6 @@
-1ffcdafdcff844c5008560c90f2d9474 *DESCRIPTION
+e370c5dfa5c8c6882af1b372ee10e526 *DESCRIPTION
 eb38cf6a785b7cc0fb5b9a38acce3391 *NAMESPACE
-7471a5175694cf684de90017c3c7c1a3 *NEWS
+9cfd930ed18f57c37b0259fc40994979 *NEWS
 72726a0668fc423c1816f154d6894aed *R/0gm.R
 30124373fa21ffbb4158f9bcbdd33948 *R/NNmat.R
 d2df4f848493c2f6eebf835578921605 *R/RFsimulate.R
@@ -16,10 +16,10 @@ af4ed89a0da737626475516f67aa11fa *R/lgm.R
 2274fa7c2aa104305deeae7fe0c12761 *R/lgm.Raster.R
 f02b88e854a1051e8a53d5112486cf3f *R/loglikGmrf.R
 0189545ed48695a59d3a436c5ab77f99 *R/loglikLgm.R
-248af2e59d19e44f034837b592f6e312 *R/matern.R
+65c59739970b73e0023024897f178873 *R/matern.R
 db607f47e124ba21e626fff2e11dbca0 *R/maternCholSolve.R
 718295b14e8525975253d102d0f1026b *R/maternGmrfPrec.R
-69ad94dd7db7b2a2e0aa3630c88106f6 *R/onload.R
+f2637e84c602c924129f1316e5f8f16a *R/onload.R
 adc8a6d8db0ed5d52f3201889adfb81b *R/param.R
 755b5301061578f2d1d8bd62a02d2164 *R/pcPriorRange.R
 0c2ebe29a2abaf0665d08d0e1d226a1a *R/postExp.R
@@ -34,8 +34,8 @@ c6b8b9eabc15b189efc35e0c3665e279 *R/squareRaster.R
 4532b59bf1ac5b02c9a3ec120386527c *R/stackRasterList.R
 27e1fa100b2c113bba685b242934b732 *R/utils.R
 4a45f0003c92f47835121d12e4b3c9cd *R/variog.R
-815ac7cc5945bb847246b62cc5358a4c *build/stage23.rdb
-03840461318c42f38cc260d5195bfaf1 *build/vignette.rds
+0a68041c034d4cf83bff1de5eee8af24 *build/stage23.rdb
+90fb1dc5dff9841095c23b30cd886112 *build/vignette.rds
 ec434a2f57f852ecc704e49462342c70 *data/datalist
 969d6ebe6294f046034c49eb44d118b5 *data/gambiaUTM.RData
 27f652b697f896de370b33cf4ee55c3b *data/loaloa.RData
@@ -48,13 +48,13 @@ aa0049030ea42d3fa3e7d20087362d9a *data/rongelapUTM.RData
 3e2b6839bc6b9121c760eb4f73c066d0 *inst/CITATION
 8522e7f1ba510019d8af0ff031134645 *inst/doc/glgm.R
 b390e609222ccb76102460000112ff89 *inst/doc/glgm.Rnw
-78c545c7dadb13169d8fa5c2c9d9ebc5 *inst/doc/glgm.pdf
+a702a2837074d12d36e68ab737ffe570 *inst/doc/glgm.pdf
 74da5a6f68d3edcecd9c6427b845277b *inst/doc/lgcp.R
 b6e3a8179866b21f6595d528b45343f1 *inst/doc/lgcp.Rnw
-6b2766fb1a28ddd1618b360b27c337a7 *inst/doc/lgcp.pdf
+504316a8862415d2b2eda7c735a3082e *inst/doc/lgcp.pdf
 bcdf577fcf13596205126370b3a2af5f *inst/extR/gmrfShape4.R
 2e8c5e0e46e762e83b4f3c26eeca2e85 *inst/extR/loaloaData.R
-91404fdde9d9332909c2215f87a9be01 *man/RFsimulate.Rd
+c336a1e614cdb4abbd6f5b3acf09697a *man/RFsimulate.Rd
 8df6d35abd2a1a233889038993e2c14e *man/conditionalGmrf.Rd
 eaa905a4cd3062594f9991bdc6fbd657 *man/excProb.Rd
 cd9eeb9c98b7421808fb1707aabc0012 *man/gambiaUTM.Rd
@@ -79,7 +79,7 @@ cf60d3e2aa17979119755d6f9d89a455 *man/squareRaster.Rd
 f07fc2550c738a340170b5aa9e5ae77b *man/stackRasterList.Rd
 216e0f549a7209dc89801a2cefb865c8 *man/swissRain.Rd
 34733409719144de06df98857af0e739 *man/swissRainR.Rd
-2b01825cea0081d72860c07044a76197 *man/variog.Rd
+2f70e2f4844bc1247213d0a8010c0692 *man/variog.Rd
 3f61b5b2a68b905ac45aab8392acaec2 *man/wheat.Rd
 2a6f9e9e044a78154d3cfda5936d6f48 *src/Makevars
 e3a6409071f786bb3751233530260c63 *src/Matrix_stubs_here.c
@@ -92,7 +92,7 @@ c095cf24db53bdf4c2974493829396cc *src/maternLogL.c
 e7945c60eac34fdfd2a1ac13e8b1ccd7 *src/maternPoint.c
 b9ba15139de036c1c6e8ae9d4dabfe58 *src/optimize.c
 b9a8db4d43dc7028c80a936e830c4b3a *src/register.c
-bf8642808235b2143030d859c6b99b3a *tests/RFsimulate.R
+f9eb28c3901ccb86d3b4d89406d28434 *tests/RFsimulate.R
 4cc78bafdf5b51f1007114052c7ca5be *tests/geostatData.R
 5db048cd692404eddb1a599142e5b6fd *tests/krige.R
 f4ee168158547a978854cbf05272cd28 *tests/lgcp.R

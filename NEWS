@@ -1,3 +1,11 @@
+CHANGES IN geostatsp VERSION 2.2.1
+
+    o Stop RFsimulate examples/tests from unsetting OMP/KMP thread limits
+      during R CMD check (that undid .onLoad caps and hung on CRAN builders).
+    o Cap additional BLAS/OpenMP env vars in .onLoad under _R_CHECK_LIMIT_CORES_.
+    o matern.SpatRaster uses as.points(..., na.rm=FALSE) so empty template
+      rasters still yield one point per cell.
+
 CHANGES IN geostatsp VERSION 2.2.0
 
     o Exported geostatData(), an S3 generic that prepares observations and

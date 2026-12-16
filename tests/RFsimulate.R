@@ -1,6 +1,5 @@
 library("geostatsp")
 
-Sys.unsetenv(c("OMP_THREAD_LIMIT", "KMP_DEVICE_THREAD_LIMIT", "KMP_TEAMS_THREAD_LIMIT"))
 Sys.setenv(
   OMP_NUM_THREADS = "2",
   OMP_DYNAMIC = "FALSE",
@@ -39,7 +38,7 @@ for(D in 1:length(names(simu))) {
 
 
 xPoints = suppressWarnings(
-  as.points(myraster)[
+  as.points(myraster, values=FALSE, na.rm=FALSE)[
       sample(ncell(myraster), 12),]
 )
   simu2 = RFsimulate(

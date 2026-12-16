@@ -124,7 +124,7 @@ matern.SpatRaster = function(x,
 	
 	param = fillParam(param)
 	if(is.null(y)) {
-		suppressWarnings(y <- as.points(x))
+		suppressWarnings(y <- as.points(x, values=FALSE, na.rm=FALSE))
 		x = matern(y, param, type)
 	} else {
 		# convert  y to spatial points, no matter what it is
