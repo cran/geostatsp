@@ -2,7 +2,7 @@
 
 modelRandomFields = function(param, includeNugget=FALSE){
 
-if(any(class(param)=="RMmodel"))
+if(inherits(param, "RMmodel"))
 		return(param)
 
 	
@@ -15,25 +15,29 @@ if(!is.vector(param))
 	warning("param should be a vector if it's to be converted to an RMmodel")
 
 param["scaleRandomFields"] = param["range"]/2 
+scaleRF = as.numeric(param["scaleRandomFields"])
+shapeRF = as.numeric(param["shape"])
+varRF = as.numeric(param["variance"])
 
 if (requireNamespace("RandomFields", quietly = TRUE)) { 
 	
-if (abs(param["anisoRatio"]-1) <=  10^(-4) ){
+if (abs(as.numeric(param["anisoRatio"])-1) <=  10^(-4) ){
 	model = RandomFields::RMmatern(
-			nu=param["shape"], 
-			scale=param["scaleRandomFields"],
-		var=param["variance"])
+			nu=shapeRF, 
+			scale=scaleRF,
+		var=varRF)
 
 } else {
+	ang = as.numeric(param["anisoAngleRadians"])
 	model = RandomFields::RMmatern(
-			nu=param["shape"], 
-			var=param["variance"],
-	Aniso= 	diag(1/c(param['scaleRandomFields'], 
-							param["anisoRatio"]*param['scaleRandomFields']))%*%
-			cbind(c( cos(param["anisoAngleRadians"]),
-							sin(param["anisoAngleRadians"])),
-					c(-sin(param["anisoAngleRadians"]), 
-							cos(param["anisoAngleRadians"]))
+			nu=shapeRF, 
+			var=varRF,
+	Aniso= 	diag(1/c(scaleRF, 
+							as.numeric(param["anisoRatio"])*scaleRF))%*%
+			cbind(c( cos(ang),
+							sin(ang)),
+					c(-sin(ang), 
+							cos(ang))
 			)
 )
 
@@ -54,7 +58,7 @@ if (abs(param["anisoRatio"]-1) <=  10^(-4) ){
 	if(includeNugget &
 			param["nugget"]>(param["variance"]/10000)) {
 		model = RandomFields::RMplus(model, 
-				RandomFields::RMnugget(var=param["nugget"]))
+				RandomFields::RMnugget(var=as.numeric(param["nugget"])))
 	}
 } else {
 	# RandomFields is not available

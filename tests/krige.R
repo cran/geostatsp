@@ -24,7 +24,7 @@ swissRain2$land = factor(swissRain2$land,
 	levels = names(sort(table(swissRain2$land), decreasing=TRUE))[1:5])
 
 swissFit3 = likfitLgm(
-    data=swissRain2, 
+    data=swissRain2[1:40, ], 
 		formula=lograin~ elevation + land,
 		param=c(range=46500, nugget=0.05,shape=1,  
 				anisoAngleDegrees=35, anisoRatio=12),
@@ -52,7 +52,7 @@ dev.off()
 swissRain2$landFac2 = as.character(swissRain2$land)
 
 swissFit5= likfitLgm(lograin~ elevation + landFac2,
-		data=swissRain2, 
+		data=swissRain2[1:40, ], 
 		param=c(range=46500, nugget=0.05,shape=1,  
 				anisoAngleDegrees=35, anisoRatio=12),
 		paramToEstimate = c("range","nugget", 

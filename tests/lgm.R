@@ -19,7 +19,7 @@ bob = function(x) {
   
   # specify formula name of raster layer
   swissFit = lgm(data=swissRain[1:60,], formula=rain~ CHE_alt,
-  		grid=80, covariates=swissAltitude,
+  		grid=20, covariates=swissAltitude,
   		shape=2,  fixShape=TRUE, 
   		boxcox=0.5, fixBoxcox=TRUE, 
   		aniso=TRUE)	
@@ -33,7 +33,7 @@ bob(swissFit)
 swissFitAgain = lgm(
     data=swissRain[1:80,], 
     formula=rain~ elev+land,
-		grid=80, covariates=list(elev=swissAltitude,land=swissLandType),
+		grid=20, covariates=list(elev=swissAltitude,land=swissLandType),
 		shape=1,  fixShape=TRUE, 
 		boxcox=0.5, fixBoxcox=TRUE,
 		aniso=TRUE, verbose=FALSE)	
@@ -41,21 +41,8 @@ names(swissFitAgain)
 swissFitAgain$summary[,c('estimate','stdErr','Estimated')]
 bob(swissFitAgain)
 
-swissFitAgain = lgm(
-	data=swissRain[1:60,], 
-	formula="rain",
-		grid=80, covariates=swissAltitude,
-		shape=1,  fixShape=TRUE, 
-		boxcox=0.5, fixBoxcox=TRUE, 
-		aniso=TRUE)	
-swissFitAgain$summary[,c('estimate','stdErr','Estimated')]
-bob(swissFitAgain)
-
-
-  
-
 swissFitAgain = lgm(data=swissRain, formula="rain",
-		grid=80, covariates=list(elev=swissAltitude,land=swissLandType),
+		grid=20, covariates=list(elev=swissAltitude,land=swissLandType),
 		shape=1,  fixShape=TRUE, 
 		boxcox=0.5, fixBoxcox=TRUE, 
 		aniso=TRUE)	
@@ -65,7 +52,7 @@ bob(swissFitAgain)
 
 # land type, factor covariate
 swissRes2 =  lgm(rain ~ elev + factor(land), swissRain, 
-		grid=30, 
+		grid=20, 
 		covariates=list(elev=swissAltitude,land=swissLandType), 
 		boxcox=0.5, fixBoxcox=TRUE, 
 		aniso=TRUE

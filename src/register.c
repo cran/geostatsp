@@ -53,6 +53,7 @@ static const R_CallMethodDef callMethods[]  = {
   {"maternDistance", (DL_FUNC) &maternDistance, 4},
   {"gmrfLik", (DL_FUNC) &gmrfLik, 6},
   {"gmrfEdge", (DL_FUNC) &gmrfEdge, 4},
+  {"setOpenmpThreads", (DL_FUNC) &setOpenmpThreads, 1},
   {NULL, NULL, 0}
 };
 

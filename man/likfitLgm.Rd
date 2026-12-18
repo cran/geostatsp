@@ -210,8 +210,8 @@ plot(mydat, col=as.character(cut(mydat$Y, breaks=50, labels=heat.colors(50))),
 myres = likfitLgm( 
 	formula=Y ~ cov1 + cov2, 
 	data=mydat,
-	param=c(range=0.1,nugget=0,shape=2, anisoAngleDegrees=0, anisoRatio=2), 
-	paramToEstimate = c("range","nugget","anisoRatio","anisoAngleDegrees") 
+	param=c(range=0.1,nugget=0,shape=2, anisoAngleDegrees=10, anisoRatio=2), 
+	paramToEstimate = c("range","anisoRatio") 
 	)
 
 myres$summary

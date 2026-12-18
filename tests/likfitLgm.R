@@ -6,7 +6,7 @@ options(useRandomFields = FALSE)
 if(interactive()  | Sys.info()['user'] =='patrick') {
   n=300
 } else {
-  n=100
+  n=40
 }
 
 set.seed(0)
@@ -79,19 +79,6 @@ loglikLgm(formula=Ybc ~ cov1 + cov2,
     data=mydat, 
     param=myres$param
 )
-
-# only estimate variance
-myres = likfitLgm(
-    formula=Ybc ~ cov1 + cov2, 
-    data=mydat,
-    coordinates=mydat,
-    param=c(range=0.01,nugget=2,shape=2, 
-        anisoAngleDegrees=20, anisoRatio=2,
-        boxcox=1), 
-    paramToEstimate = c("variance"),
-    reml=TRUE
-)
-
 
 pdf(file.path(tempdir(), "ligfitLgm.pdf"))
 par(mfrow=c(1,2))

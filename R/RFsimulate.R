@@ -4,28 +4,9 @@ useRandomFields = function() {
     all(options()$useRandomFields)
 }
 
-setClass("GridTopology",
-  representation(
-    cellcentre.offset = 'numeric',
-    cellsize = 'numeric',
-    cells.dim = 'integer'
-  )
-)
-setClass('RMmodel', 
-  representation(
-    # call='RMexp(var=1, sclae=1, Aniso=id, proj=id)
-    call = "language",
-    # name='RMexp'
-    name = "character",
-    # submodels=NULL, submodels=list(RMmodel1, RMmodel2)
-    submodels = "list",
-    # model specific parameter 
-    par.model = "list",
-    # var=1, scale=1, Aniso=id, proj=id 
-    par.general = "list"
-  )
-)
-
+# Do not define RMmodel or GridTopology here. RandomFields owns those
+# classes, and a second definition makes methods::new("RMmodel") build
+# objects RandomFields will not accept.
 
 setGeneric('RFsimulate', function(
     model,x, data=NULL, 
@@ -34,97 +15,78 @@ setGeneric('RFsimulate', function(
 )
 
 
-setMethod("RFsimulate", 
-  signature(model="RMmodel", x="SpatRaster"),
-  function(model, x,  data = NULL, 
-    err.model=NULL, n = 1, ...)  {
-    
-    
-    if (useRandomFields()) {
-      
-      # convert data to an RFspdf (it might be a vanilla spdf)	
-      if(!is.null(data)) {
-        if(any(class(data)=='SpatVector')){
-          data = RandomFields::conventional2RFspDataFrame(
-            data=as.matrix(values(data)[,1]), 
-            coords=crds(data),
-            n = 1)
-          # for some reason there is sometimes an error of
-          # Error in simu[index, ] : subscript out of bounds
-          # in RandomFields unless I do the following
-#          data@coords[1,1] = data@coords[1,1] + 10e-7
-        } }
-      
-      theArgs = list(...)
-      theArgs$x = new("GridTopology",
-          cellcentre.offset = c(0,0),
-          cellsize = terra::res(x)[1:2],
-          cells.dim = as.integer(dim(x)[1:2]))
-      if(!is.null(data))
-        theArgs$data = data
-      if(!is.null(err.model)) {
-        if(is.numeric(err.model))
-          err.model = RandomFields::RMnugget(
-            var=err.model)
-        theArgs$err.model = err.model
-      }
-      
-      theArgs$model = model
-      theArgs$n = n
-      theArgs$spConform=FALSE
-      resFromRF = do.call(RandomFields::RFsimulate, theArgs)
-      res = rast(x, nlyrs = n)
-      values(res) = resFromRF
-    } else {
-      warning("RandomFields package not available")
-      res = rast(x, nlyrs = n)
-      values(res) = NA
-    }
-    res
-  }
-)
+# Simulate with RandomFields and return a SpatRaster, or a data.frame of
+# values with one column per realisation for a SpatVector.
+RFsimulateRandomFields = function(model, x, data = NULL,
+    err.model = NULL, n = 1, ...) {
+  model = modelRandomFields(model)
+  if (!is.null(err.model) && is.numeric(err.model))
+    err.model = RandomFields::RMnugget(var = as.numeric(err.model))
 
-setMethod("RFsimulate", 
-  signature(model="RMmodel", x="SpatVector"),
-  function(model, x, 	data = NULL, 
-    err.model=NULL, n = 1, ...)  {
-    
-    if (useRandomFields()) { 
-      # convert data to an RFspdf (it might be a vanilla spdf)	
-      
-      if(!is.null(data)) {
-        if(any(class(data)=='SpatVector')){
-          data = RandomFields::conventional2RFspDataFrame(
-            as.matrix(values(data)),
-            crds(data),
-            n=dim(data)[2]
-          )
-#		data=as(data, "RFspatialPointsDataFrame") 
-        }
-      }
-      
-      xCoords = crds(x)
-      theArgs = list(...)
-      theArgs$model = model
-      theArgs$x = xCoords[,1]
-      theArgs$y = xCoords[,2]
-      if(!is.null(data))
-        theArgs$data = data
-      if(!is.null(err.model))
-        theArgs$err.model = err.model
-      theArgs$n = n
-      theArgs$spConform=TRUE
-      theArgs$grid = FALSE
-      
-      res= try(do.call(RandomFields::RFsimulate, theArgs))
-      
-    } else { # RandomFields not available
-      warning("RandomFields package not available")
-      res = NULL
-    }
-    res
+  args = list(...)
+  args$model = model
+  args$n = n
+  if (!is.null(data))
+    args$data = data
+  if (!is.null(err.model))
+    args$err.model = err.model
+
+  if (inherits(x, "SpatRaster")) {
+    args$x = x
+    # spConform=TRUE asks RandomFields to build a SpatRaster. That path
+    # fails for n>1 (values matrix does not match the raster). The bare
+    # array is [x, y, sim], with y index 1 at the south; terra rows start
+    # at the north.
+    args$spConform = FALSE
+    res = do.call(RandomFields::RFsimulate, args)
+    if (length(dim(res)) == 2L)
+      res = array(res, dim = c(dim(res), 1L))
+    nsim = dim(res)[3]
+    yrev = rev(seq_len(dim(res)[2]))
+    vals = matrix(NA_real_, nrow = ncell(x), ncol = nsim)
+    for (k in seq_len(nsim))
+      vals[, k] = as.vector(res[, yrev, k])
+    return(rast(x, nlyrs = nsim, vals = vals))
   }
-)
+
+  if (inherits(x, "SpatVector")) {
+    coords = crds(x)
+    args$x = coords[, 1]
+    if (ncol(coords) > 1)
+      args$y = coords[, 2]
+    args$grid = FALSE
+    args$spConform = FALSE
+    res = do.call(RandomFields::RFsimulate, args)
+    res = matrix(as.numeric(res), ncol = n)
+    colnames(res) = paste("sim", seq_len(n), sep = "")
+    return(as.data.frame(res))
+  }
+
+  stop("RandomFields simulation is only implemented for SpatRaster and SpatVector")
+}
+
+# Methods for RandomFields' own RMmodel class. Registered only when that
+# class already exists, so this package never defines a competing one.
+if (requireNamespace("RandomFields", quietly = TRUE) &&
+    methods::isClass("RMmodel")) {
+  setMethod("RFsimulate",
+    signature(model = "RMmodel", x = "SpatRaster"),
+    function(model, x, data = NULL, err.model = NULL, n = 1, ...) {
+      RFsimulateRandomFields(model, x, data = data,
+        err.model = err.model, n = n, ...)
+    }
+  )
+  setMethod("RFsimulate",
+    signature(model = "RMmodel", x = "SpatVector"),
+    function(model, x, data = NULL, err.model = NULL, n = 1, ...) {
+      sims = RFsimulateRandomFields(model, x, data = data,
+        err.model = err.model, n = n, ...)
+      res = deepcopy(x)
+      terra::values(res) = sims
+      res
+    }
+  )
+}
 
 
 setMethod("RFsimulate", 
@@ -133,24 +95,18 @@ setMethod("RFsimulate",
     err.model=NULL, n = 1, ...)  {
     
     if (useRandomFields()) {
-      model = modelRandomFields(model)
-      if(!is.null(err.model))
-        err.model = RandomFields::RMnugget(var=err.model)
-      
-      theSim=callGeneric(
-        model, x,  data = err.model, 
-        err.model=err.model, n = n, ...
+      theSim = try(
+        RFsimulateRandomFields(
+          model, x, data = data, err.model = err.model, n = n, ...
+        ),
+        silent = TRUE
       )
-      #model, x,  
-#		data=data,	err.model= err.model, n=n  ,  ...)
-      if(all(class(theSim)%in%c('try-error', 'NULL'))) {
+      if (inherits(theSim, "try-error") || is.null(theSim)) {
         warning("error in RandomFields")
-        theSim=as.data.frame(matrix(NA, length(x), n))
-      } else {
-        theSim = values(theSim)
+        theSim = as.data.frame(matrix(NA_real_, length(x), n))
       }
-      names(theSim) = gsub("^variable1(\\.n)?","sim", names(theSim))
-      
+      names(theSim) = paste("sim", seq_len(ncol(theSim)), sep = "")
+
     } else { #RandomFields not available
       model = fillParam(model)
       model['nugget']=0
@@ -203,23 +159,19 @@ setMethod("RFsimulate",
   function(model, x, data = NULL, 
     err.model=NULL, n = 1, ...)  {
     if (useRandomFields()) { 
-      model = modelRandomFields(model)
-      if(!is.null(err.model))
-        err.model = RandomFields::RMnugget(var=err.model)
-      
-      theSim=callGeneric(model, x,  
-        data=data,	err.model= err.model,
-        n=n  , 
-        ...)
-      
-      names(theSim) = gsub("^variable1(\\.n)?","sim", names(theSim))
-      
-      if(all(class(theSim)%in%c('try-error', 'NULL'))) {
+      theSim = try(
+        RFsimulateRandomFields(
+          model, x, data = data, err.model = err.model, n = n, ...
+        ),
+        silent = TRUE
+      )
+      if (inherits(theSim, "try-error") || is.null(theSim)) {
         warning("error in RandomFields")
-        theSim=as.data.frame(matrix(NA, prod(dim(x)[1:2], n)))
+        theSim = as.data.frame(matrix(NA_real_, ncell(x), n))
       } else {
-        theSim = values(theSim)
+        theSim = as.data.frame(values(theSim))
       }
+      names(theSim) = paste("sim", seq_len(ncol(theSim)), sep = "")
     } else { #RandomFields not available
       modelFull = fillParam(model)
       res2 = rast(x)

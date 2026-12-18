@@ -245,6 +245,8 @@ SEXP gmrfEdge(
 		SEXP result
 );
 
+SEXP setOpenmpThreads(SEXP nThreads);
+
 void maternRaster(
     double *Axmin, 
     double *Axres,

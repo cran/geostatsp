@@ -7,7 +7,7 @@ library('geostatsp')
 # exclude this line to use the RandomFields package
 options(useRandomFields = FALSE)
 
-Ncell =  40
+Ncell =  20
 
 myRaster = squareRaster(ext(0,6000,0,6000), Ncell)
 
@@ -42,8 +42,8 @@ plot(myY)
 #+ simGrid
 myResR = lgm(formula = sim ~ x, 
     data=c(myY, myCov), 
-    oneminusar = exp(seq(log(0.05), log(0.2),len=25)),
-    nugget = exp(seq(log(5), log(100),len=21)), shape=2, 
+    oneminusar = exp(seq(log(0.05), log(0.2),len=8)),
+    nugget = exp(seq(log(5), log(100),len=6)), shape=2, 
     adjustEdges=TRUE)		
 #'
 
@@ -189,8 +189,8 @@ if(.Platform$OS.type=='windows') {
 swissResR =  lgm(
     formula=prec1 ~ alt+ myvar, 
     data=swissRainR2, shape=2,
-    oneminusar = exp(seq(log(0.01), log(0.1), len=11)),
-    nugget = exp(seq(log(0.25), log(2.5), len=11)),
+    oneminusar = exp(seq(log(0.01), log(0.1), len=6)),
+    nugget = exp(seq(log(0.25), log(2.5), len=6)),
     adjustEdges=TRUE )		
 #'
 
@@ -224,8 +224,8 @@ names(yBC) = names(myY)
 myResBC = lgm(
     formula = sim ~ x, 
     data=c(yBC, myCov), 
-    oneminusar = exp(seq(log(0.05), log(0.15), len=11)),
-    nugget = exp(seq(log(5), log(50), len=11)),
+    oneminusar = exp(seq(log(0.05), log(0.15), len=6)),
+    nugget = exp(seq(log(5), log(50), len=6)),
     shape=2, reml=FALSE, 
     mc.cores=1, 
     fixBoxcox=FALSE,

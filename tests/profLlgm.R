@@ -56,7 +56,7 @@ sf2$optim$logL
 
 date()
 x=profLlgm(swissFit, mc.cores=getOption("mc.cores"),
-    range=seq(15000, 55000 , len=12)
+    range=seq(15000, 55000 , len=5)
 )
 date()
 

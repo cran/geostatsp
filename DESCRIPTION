@@ -1,29 +1,31 @@
 Package: geostatsp
 Type: Package
 Title: Geostatistical Modelling with Likelihood and Bayes
-Version: 2.2.1
+Version: 2.2.2
 Date: 2026-12-15
 Depends: Matrix, terra, R (>= 3.5.0)
 Imports: abind, numDeriv, methods, stats
-Suggests: parallel, mapmisc, pracma, knitr
+Suggests: parallel, mapmisc, pracma, knitr, testthat (>= 3.0.0)
 Enhances: ellipse, RandomFields, INLA, diseasemapping, geoR, mvtnorm
 LinkingTo: Matrix (>= 1.6-2)
-Additional_repositories: https://inla.r-inla-download.org/R/testing
+Additional_repositories: https://inla.r-inla-download.org/R/testing,
+        https://eborgnine.r-universe.dev
 Authors@R: person("Patrick", "Brown", 
                     role = c("aut", "cre","cph"),
-                     email = "patrick.brown@utoronto.ca")
+                     email = "patrick.borgnine@gmail.com")
 Description: Geostatistical modelling facilities using 'SpatRaster' and 'SpatVector'
     objects are provided. Non-Gaussian models are fit using 'INLA', and Gaussian
-    geostatistical models use Maximum Likelihood Estimation.  For details see Brown (2015) <doi:10.18637/jss.v063.i12>. The 'RandomFields' package is available at <https://web.archive.org/web/20250719184025/https://www.wim.uni-mannheim.de/schlather/publications/software> and <https://github.com/cran/RandomFields>.
+    geostatistical models use Maximum Likelihood Estimation.  For details see Brown (2015) <doi:10.18637/jss.v063.i12>.
 License: GPL (>= 2)
 Encoding: UTF-8
-URL: https://diseasemapping.r-forge.r-project.org/,
-        https://r-forge.r-project.org/projects/diseasemapping/
-BugReports: https://r-forge.r-project.org/projects/diseasemapping/
+URL: https://github.com/eborgnine/diseasemapping,
+        https://eborgnine.github.io/diseasemapping/
+BugReports: https://github.com/eborgnine/diseasemapping/issues
 NeedsCompilation: yes
 VignetteBuilder: knitr
-Packaged: 2026-12-15 20:30:15 UTC; patrick
+Config/testthat/edition: 3
+Packaged: 2026-12-17 17:56:20 UTC; patrick
 Author: Patrick Brown [aut, cre, cph]
-Maintainer: Patrick Brown <patrick.brown@utoronto.ca>
+Maintainer: Patrick Brown <patrick.borgnine@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-12-16 08:10:58 UTC
+Date/Publication: 2026-12-18 10:01:58 UTC

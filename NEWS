@@ -1,3 +1,14 @@
+CHANGES IN geostatsp VERSION 2.2.2
+
+    o Description no longer says where to obtain non-CRAN packages.
+      Additional_repositories is enough for that.
+    o testthat checks RFsimulate and simLgcp with and without RandomFields.
+    o RFsimulate no longer defines its own RMmodel or GridTopology classes,
+      which hid RandomFields' classes. SpatRaster locations are passed
+      through to RandomFields.
+    o During R CMD check, cap OpenMP with omp_set_num_threads instead of
+      OMP_THREAD_LIMIT (avoids a hang with LLVM OpenMP on fedora-clang).
+
 CHANGES IN geostatsp VERSION 2.2.1
 
     o Stop RFsimulate examples/tests from unsetting OMP/KMP thread limits
@@ -5,6 +16,8 @@ CHANGES IN geostatsp VERSION 2.2.1
     o Cap additional BLAS/OpenMP env vars in .onLoad under _R_CHECK_LIMIT_CORES_.
     o matern.SpatRaster uses as.points(..., na.rm=FALSE) so empty template
       rasters still yield one point per cell.
+    o RandomFields and its dependency RandomFieldsUtils are available from
+      https://eborgnine.r-universe.dev (Additional_repositories).
 
 CHANGES IN geostatsp VERSION 2.2.0
 

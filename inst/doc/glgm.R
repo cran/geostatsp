@@ -49,6 +49,7 @@ if(inlaAvailable()) {
   inlaSetThreads(2)
 } else {
   print("INLA not installed or not working, examples won't be run")
+  knitr::opts_chunk$set(eval = FALSE)
 }
 
 ## ----cells--------------------------------------------------------------------

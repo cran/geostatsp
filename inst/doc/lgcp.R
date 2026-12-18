@@ -34,7 +34,12 @@ torontoPdens = unwrap(torontoPdens)
 torontoIncome = unwrap(torontoIncome)
 
 ## ----inlaOpts, include=FALSE--------------------------------------------------
-inlaSetThreads(2)
+if(inlaAvailable()) {
+  inlaSetThreads(2)
+} else {
+  print("INLA not installed or not working, examples won't be run")
+  knitr::opts_chunk$set(eval = FALSE)
+}
 
 ## ----Covariates, tidy=FALSE---------------------------------------------------
 theCrs = paste0("+proj=omerc +lat_0=43.7117469868935 +lonc=-79.3789787759006",
